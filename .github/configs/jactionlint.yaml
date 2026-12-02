@@ -4,6 +4,11 @@
 # https://jactionlint.jdx.dev/config
 profile: default
 
+# Absorb pre-existing findings recorded in a calling repo's own
+# .github/jactionlint-baseline.json, if any, so CI only fails on new
+# findings. No-ops (does not error) when no baseline file exists.
+baseline: auto
+
 self-hosted-runner:
   labels:
     - "runs-on/pool=*"
