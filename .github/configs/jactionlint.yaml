@@ -1,0 +1,26 @@
+# jactionlint configuration — org-wide default used as a fallback for repos
+# without their own .github/jactionlint.yaml (DO-8785; replaces actionlint.yaml
+# + zizmor.yml as the combined org default).
+# https://jactionlint.jdx.dev/config
+profile: default
+
+# Absorb pre-existing findings recorded in a calling repo's own
+# .github/jactionlint-baseline.json, if any, so CI only fails on new
+# findings. No-ops (does not error) when no baseline file exists.
+baseline: auto
+
+self-hosted-runner:
+  labels:
+    - "runs-on/pool=*"
+    - "runs-on/*/pool=*"
+    - ny4
+
+rules:
+  unpinned-uses:
+    policies:
+      "DriveWealth/*": ref-pin
+      "actions/*": ref-pin
+      "github/*": ref-pin
+      "*": hash-pin
+
+  secrets-inherit: off
